@@ -16,7 +16,7 @@ const {
   ORCAD_TEMPLATE_TARGETS_DIR
 } = require('../../../../src/shared/remote-runtime/orcad-distribution/orcad-artifacts.ts')
 const { verifyPackagedOrcadTemplate } = require('./verify-packaged-orcad-template.cjs')
-const { ORCAD_TEMPLATE_TARGETS } = require('../../src/shared/node-runtime-pin.ts')
+const { ORCAD_TEMPLATE_TARGETS } = require('../../../../src/shared/node-runtime/node-runtime-pin.ts')
 const {
   compactPackagedOrcadRipgrep,
   resealSignedDarwinPackagedRipgrep,
