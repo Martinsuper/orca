@@ -27,6 +27,7 @@ const TEST_NOTIFICATION_SETTINGS: NotificationSettings = {
   agentTaskComplete: true,
   agentNeedsInput: true,
   terminalBell: true,
+  todoReminder: true,
   suppressWhenFocused: false,
   customSoundId: 'system',
   customSoundPath: null,

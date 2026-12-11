@@ -26,7 +26,7 @@ vi.mock('@/store', () => ({
     )
 }))
 
-vi.mock('@/store/selectors', () => ({
+vi.mock('@/store/repos/use-repository-catalog', () => ({
   useActiveRepo: () => activeRepo
 }))
 

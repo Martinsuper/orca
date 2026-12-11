@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { ExternalLink, Link2, Loader2, Pencil, Trash2 } from 'lucide-react'
 import { translate } from '@/i18n/i18n'
-import { cn } from '@/lib/utils'
+import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
 import { linkHost } from './project-links-tree'
 import type { ProjectLink } from '../../../../shared/types'

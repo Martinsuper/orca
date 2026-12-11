@@ -1,7 +1,7 @@
 import { ChevronRight, Folder, FolderOpen, FolderPlus, Link2, Plus, Trash2 } from 'lucide-react'
 import { useSortable } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { cn } from '@/lib/utils'
+import { cn } from '@/lib/class-names'
 import { Button } from '../ui/button'
 import {
   ContextMenu,

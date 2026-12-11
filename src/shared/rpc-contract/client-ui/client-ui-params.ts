@@ -11,6 +11,7 @@ import {
 import { isPluginPanelTabKey } from '../../plugins/frames/plugin-tab-key'
 import {
   STATIC_RIGHT_SIDEBAR_TABS,
+  type RightSidebarTab,
   type StaticRightSidebarTab
 } from '../../ui-chrome/ui-chrome-types'
 import { isFeatureInteractionId } from '../../feature-education/interactions/feature-interactions'
@@ -53,10 +54,12 @@ export const WorktreeCardProperties = lazyZodSchema(() =>
 // Plugin panels are open-ended `plugin:<publisher>.<id>/<panel>` keys, so the
 // schema validates their shape rather than enumerating them.
 export const RightSidebarTabParam = lazyZodSchema(() =>
-  z.custom<StaticRightSidebarTab | `plugin:${string}`>(
+  z.custom<RightSidebarTab>(
     (value) =>
       typeof value === 'string' &&
       (STATIC_RIGHT_SIDEBAR_TABS.includes(value as StaticRightSidebarTab) ||
+        value === 'links' ||
+        value === 'todos' ||
         isPluginPanelTabKey(value)),
     { message: 'Unknown right sidebar tab' }
   )

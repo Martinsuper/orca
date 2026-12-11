@@ -10,7 +10,7 @@ import {
   type DragStartEvent
 } from '@dnd-kit/core'
 import { useAppStore } from '@/store'
-import { useActiveRepo } from '@/store/selectors'
+import { useActiveRepo } from '@/store/repos/use-repository-catalog'
 import { Button } from '../ui/button'
 import {
   ContextMenu,

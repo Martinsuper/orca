@@ -10,15 +10,15 @@ vi.mock('@/store', () => ({
 vi.mock('./PlantUmlBlock', () => ({
   default: ({ content }: { content: string }) => <div data-testid="plantuml-diagram">{content}</div>
 }))
-vi.mock('./MermaidBlock', () => ({ default: () => null }))
-vi.mock('./rich-markdown-code-block-languages', () => ({
+vi.mock('./diagrams/MermaidBlock', () => ({ default: () => null }))
+vi.mock('./rich-markdown/code-blocks/rich-markdown-code-block-languages', () => ({
   getCodeBlockLanguageLabel: () => 'PlantUML',
   getCodeBlockLanguages: () => [],
   isKnownCodeBlockLanguage: () => true
 }))
 vi.mock('@/i18n/i18n', () => ({ translate: (_key: string, fallback: string) => fallback }))
 
-import { RichMarkdownCodeBlock } from './RichMarkdownCodeBlock'
+import { RichMarkdownCodeBlock } from './rich-markdown/code-blocks/RichMarkdownCodeBlock'
 
 describe('RichMarkdownCodeBlock PlantUML preview', () => {
   let container: HTMLDivElement

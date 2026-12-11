@@ -113,13 +113,13 @@ export type {
 } from './github/pull-requests/refresh/pull-request-refresh-types'
 export type {
   GitHubAssignableUser,
-  GitHubOwnerRepo,
   GitHubPRFile,
   GitHubPRFileContents,
   GitHubViewer,
   IssueInfo,
   PRInfo
 } from './github/pull-requests/pull-request-types'
+export type { GitHubRepositoryIdentity as GitHubOwnerRepo } from './github/repositories/repository-identity'
 export type { GetRateLimitResult } from './github/api/rate-limit-types'
 export type {
   GitHubWorkItem,
@@ -148,7 +148,7 @@ export type {
   MRInfo,
   MRListState
 } from './gitlab/gitlab-types'
-export type { GhosttyImportPreview, GlobalSettings } from './settings/global-settings-types'
+export type { GlobalSettings } from './settings/global-settings-types'
 export type {
   GitHubCreateIssueResult,
   GitHubIssueUpdate,

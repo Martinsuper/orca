@@ -7,14 +7,17 @@ vi.mock('./PlantUmlBlock', () => ({
   default: ({ content }: { content: string }) => <div data-testid="plantuml-diagram">{content}</div>
 }))
 
-import { useMarkdownPreviewComponents } from './use-markdown-preview-components'
+import { MarkdownPreviewAnnotationContext } from './markdown-preview/review/markdown-preview-annotation-context'
+import { useMarkdownPreviewComponents } from './markdown-preview/render-tree/use-markdown-preview-components'
+
+const annotations = {
+  wrapAnnotatedBlock: (_tagName: string, _node: unknown, rendered: React.ReactNode) => rendered
+} as never
 
 function PreviewCodeBlock(): React.JSX.Element {
-  const components = useMarkdownPreviewComponents({
+  const { components } = useMarkdownPreviewComponents({
     foundation: {} as never,
     viewport: {} as never,
-    reviewActions: {} as never,
-    annotationRenderers: {} as never,
     filePath: '/repo/diagram.md'
   })
   if (!components.code || !components.pre) {
@@ -28,7 +31,25 @@ function PreviewCodeBlock(): React.JSX.Element {
   })
   return (
     <>
-      {(components.pre as (props: { children: React.JSX.Element }) => React.JSX.Element)({
+      {(
+        components.pre as (props: {
+          node?: unknown
+          children: React.JSX.Element
+        }) => React.JSX.Element
+      )({
+        node: {
+          type: 'element',
+          tagName: 'pre',
+          properties: {},
+          children: [
+            {
+              type: 'element',
+              tagName: 'code',
+              properties: { className: ['language-plantuml'] },
+              children: []
+            }
+          ]
+        } as never,
         children: code
       })}
     </>
@@ -49,7 +70,13 @@ describe('useMarkdownPreviewComponents PlantUML fences', () => {
     document.body.appendChild(container)
     root = createRoot(container)
 
-    act(() => root.render(<PreviewCodeBlock />))
+    act(() =>
+      root.render(
+        <MarkdownPreviewAnnotationContext.Provider value={annotations}>
+          <PreviewCodeBlock />
+        </MarkdownPreviewAnnotationContext.Provider>
+      )
+    )
 
     expect(container.querySelector('[data-testid="plantuml-diagram"]')?.textContent).toBe(
       '@startuml\nAlice -> Bob\n@enduml'
