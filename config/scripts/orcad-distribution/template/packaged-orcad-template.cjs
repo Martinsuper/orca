@@ -147,8 +147,15 @@ async function finalizePackagedOrcadTemplate(resourcesDir, options) {
     console.log('[packaged-orcad-template] skipped: this build ships no orcad template')
     return { signedDarwinRipgrep: false }
   }
+  const localTargets =
+    env.ORCA_LOCAL_BUILD_VERSION && env.ORCA_LOCAL_ORCAD_TARGETS
+      ? env.ORCA_LOCAL_ORCAD_TARGETS.split(',')
+      : undefined
+  if (localTargets && localTargets.some((target) => !ORCAD_TEMPLATE_TARGETS.includes(target))) {
+    throw new Error('ORCA_LOCAL_ORCAD_TARGETS must name supported orcad template targets')
+  }
   // Deduplicate byte-identical ripgrep (including darwin-*) before macOS signing rewrites Mach-O bytes.
-  compactPackagedOrcadRipgrep(resourcesDir)
+  compactPackagedOrcadRipgrep(resourcesDir, localTargets)
   let signedDarwinRipgrep = false
   if (platform === 'darwin') {
     for (const rgArch of ['darwin-x64', 'darwin-arm64']) {
@@ -165,16 +172,9 @@ async function finalizePackagedOrcadTemplate(resourcesDir, options) {
     }
     resealOrcadTemplateManifest(templateDir, machO)
   }
-  const localTargets =
-    env.ORCA_LOCAL_BUILD_VERSION && env.ORCA_LOCAL_ORCAD_TARGETS
-      ? env.ORCA_LOCAL_ORCAD_TARGETS.split(',')
-      : undefined
-  if (localTargets && localTargets.some((target) => !ORCAD_TEMPLATE_TARGETS.includes(target))) {
-    throw new Error('ORCA_LOCAL_ORCAD_TARGETS must name supported orcad template targets')
-  }
   compactPackagedOrcadRipgrep(resourcesDir, localTargets)
-  referencePackagedOrcadBrowser(resourcesDir)
-  compactPackagedOrcadTemplate(resourcesDir)
+  referencePackagedOrcadBrowser(resourcesDir, localTargets)
+  compactPackagedOrcadTemplate(resourcesDir, localTargets)
   return { signedDarwinRipgrep }
 }
 
