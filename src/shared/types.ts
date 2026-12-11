@@ -76,43 +76,41 @@ export type {
   BrowserSessionProfileScope,
   BrowserSessionProfileSource,
   BrowserViewportOverride
-} from './browser-workspace-types'
-export type { ClassifiedError } from './classified-error'
-export type { SearchOptions, SearchResult } from './code-search-types'
-export type {
-  DirEntry,
-  FilesystemPathFlavor,
-  FsChangedPayload,
-  MarkdownDocument
-} from './filesystem-entry-types'
-export type { FolderWorkspace } from './folder-workspace-types'
+} from './browser/workspaces/browser-workspace-types'
+export type { ClassifiedError } from './errors/classified-error'
+export type { SearchOptions, SearchResult } from './file-search/code-search-types'
+export type { DirEntry } from './file-listing/directory-entry'
+export type { FilesystemPathFlavor } from './file-access/filesystem-path-flavor'
+export type { FsChangedPayload } from './file-watch/filesystem-change-event'
+export type { MarkdownDocument } from './file-listing/file-document'
+export type { FolderWorkspace } from './folder-workspaces/folder-workspace-types'
 export type {
   GitBranchCompareResult,
   GitCommitCompareResult,
   GitDiffResult
-} from './git-diff-compare-types'
-export type { GitForkSyncExpectedUpstream, GitForkSyncResult } from './git-fork-sync'
+} from './git/diff/git-diff-compare-types'
+export type { GitForkSyncExpectedUpstream, GitForkSyncResult } from './git/remotes/git-fork-sync'
 export type {
   GitConflictOperation,
   GitStagingArea,
   GitStatusResult,
   GitUpstreamStatus
-} from './git-status-types'
-export type { PRCheckDetail, PRCheckRunDetails } from './github/check-types'
+} from './git/status/git-status-types'
+export type { PRCheckDetail, PRCheckRunDetails } from './github/checks/check-types'
 export type {
   GitHubCommentResult,
   GitHubPRReviewCommentInput,
   GitHubReactionContent,
   PRComment
-} from './github/comment-types'
-export type { ProjectGroup } from './github/project-group-sort'
+} from './github/comments/comment-types'
+export type { ProjectGroup } from './github/projects/project-group-sort'
 export type {
   GitHubPRRefreshCandidate,
   GitHubPRRefreshEnqueueResult,
   GitHubPRRefreshEvent,
   GitHubPRRefreshReason,
   PRRefreshOutcome
-} from './github/pull-request-refresh-types'
+} from './github/pull-requests/refresh/pull-request-refresh-types'
 export type {
   GitHubAssignableUser,
   GitHubOwnerRepo,
@@ -121,13 +119,13 @@ export type {
   GitHubViewer,
   IssueInfo,
   PRInfo
-} from './github/pull-request-types'
-export type { GetRateLimitResult } from './github/rate-limit-types'
+} from './github/pull-requests/pull-request-types'
+export type { GetRateLimitResult } from './github/api/rate-limit-types'
 export type {
   GitHubWorkItem,
   GitHubWorkItemDetails,
   ListWorkItemsResult
-} from './github/work-item-types'
+} from './github/work-items/work-item-types'
 export type {
   GetGitLabRateLimitResult,
   GitLabAssignableUser,
@@ -149,13 +147,13 @@ export type {
   ListMergeRequestsResult,
   MRInfo,
   MRListState
-} from './gitlab-types'
-export type { GhosttyImportPreview, GlobalSettings } from './global-settings-types'
+} from './gitlab/gitlab-types'
+export type { GhosttyImportPreview, GlobalSettings } from './settings/global-settings-types'
 export type {
   GitHubCreateIssueResult,
   GitHubIssueUpdate,
   LinearIssueUpdate
-} from './issue-mutation-types'
+} from './work-items/issue-mutation-types'
 export type {
   JiraComment,
   JiraConnectionStatus,
@@ -193,7 +191,7 @@ export type {
 export type {
   ClaudeRateLimitAccountsState,
   CodexRateLimitAccountsState
-} from './managed-account-types'
+} from './agent-accounts/managed-account-types'
 export type {
   NotificationDeliveryProbeResult,
   NotificationDismissResult,
@@ -201,17 +199,17 @@ export type {
   NotificationDispatchResult,
   NotificationPermissionStatusResult,
   NotificationSoundResult
-} from './notification-settings-types'
-export type { OnboardingState } from './onboarding-state-types'
-export type { OrcaHooks } from './orca-yaml-hook-types'
-export type { PersistedUIState } from './persisted-ui-state-types'
-export type { CustomPet } from './pet-types'
-export type { MemorySnapshot, StatsSummary } from './process-stats-types'
+} from './notifications/notification-settings-types'
+export type { OnboardingState } from './onboarding/onboarding-state-types'
+export type { OrcaHooks } from './workspace-setup/orca-yaml-hook-types'
+export type { PersistedUIState } from './orca-profiles/persisted-ui-state-types'
+export type { CustomPet } from './pets/pet-types'
+export type { MemorySnapshot, StatsSummary } from './diagnostics/process-stats-types'
 export type {
   NestedRepoScanResult,
   ProjectGroupImportMode,
   ProjectGroupImportResult
-} from './project-group-types'
+} from './project/groups/project-group-types'
 export type {
   Project,
   ProjectHostSetup,
@@ -224,23 +222,29 @@ export type {
   ProjectHostSetupUpdateArgs,
   ProjectHostSetupUpdateResult,
   ProjectUpdateArgs
-} from './project-types'
-export type { BaseRefDefaultResult, BaseRefSearchResult, Repo } from './repo-types'
-export type { PathSource, ShellHydrationFailureReason } from './shell-path-hydration-types'
-export type { TaskProvider } from './task-providers'
-export type { TuiAgent } from './tui-agent'
-export type { FloatingTerminalCwdRequest } from './ui-chrome-types'
+} from './project/project-types'
+export type { BaseRefDefaultResult, BaseRefSearchResult, Repo } from './repository/repo-types'
+export type {
+  PathSource,
+  ShellHydrationFailureReason
+} from './shell/launch/shell-path-hydration-types'
+export type { TaskProvider } from './work-items/task-providers'
+export type { TuiAgent } from './agent-launch/catalog/tui-agent'
+export type { FloatingTerminalCwdRequest } from './ui-chrome/ui-chrome-types'
 export type {
   LinuxPackageInstallInstructions,
   ReleaseBuildListResult,
   UpdateCheckOptions,
   UpdateStatus
-} from './update-status-types'
-export type { WorkspaceSessionPatch, WorkspaceSessionState } from './workspace-session-state-types'
+} from './updater/update-status-types'
+export type {
+  WorkspaceSessionPatch,
+  WorkspaceSessionState
+} from './workspace-session/workspace-session-state-types'
 export type {
   WorktreeBaseStatusEvent,
   WorktreeRemoteBranchConflictEvent
-} from './worktree/base-ref-drift-types'
+} from './worktree/base-refs/base-ref-drift-types'
 export type {
   CreateWorktreeArgs,
   CreateWorktreeResult,
@@ -252,7 +256,7 @@ export type {
   WorktreeDefaultTabsLaunch,
   WorktreeSetupLaunch,
   WorktreeStartupLaunch
-} from './worktree/launch-types'
+} from './worktree/creation/launch-types'
 export type { WorkspaceLineage, WorktreeLineage } from './worktree/lineage-types'
 export type { WorktreeMeta } from './worktree/meta-types'
 export type {

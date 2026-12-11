@@ -1,10 +1,17 @@
 import type { ProjectLink } from '../../../shared/types'
 import type { StoreRuntimeState } from './store-runtime-state'
-import type { WriteSchedulingOperations } from './write-scheduling'
-import { scheduleSave } from './write-scheduling'
+import type { WriteSchedulingOperations } from './profile-writing/write-scheduling'
+import { scheduleSave } from './profile-writing/write-scheduling'
 
 type ProjectLinkRuntime = Pick<StoreRuntimeState, 'state'>
 type ProjectLinkUpdate = { id: string; category: string; order: number }
+
+const PROJECT_LINK_DOMAINS = [
+  'projectLinksByRepo',
+  'projectLinkFoldersByRepo',
+  'globalProjectLinks',
+  'globalProjectLinkFolders'
+] as const
 
 const projectLinkPersistenceContext = Symbol('ProjectLinkPersistence')
 type ProjectLinkPersistenceContext = {
@@ -39,7 +46,7 @@ export class ProjectLinkPersistence {
     const index = existing.findIndex((entry) => entry.id === link.id)
     runtime.state.projectLinksByRepo[link.repoId] =
       index === -1 ? [...existing, link] : existing.map((entry, i) => (i === index ? link : entry))
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
     return link
   }
 
@@ -48,7 +55,7 @@ export class ProjectLinkPersistence {
     runtime.state.projectLinksByRepo[repoId] = (
       runtime.state.projectLinksByRepo[repoId] ?? []
     ).filter((entry) => entry.id !== linkId)
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
   }
 
   reorderProjectLinks(repoId: string, updates: ProjectLinkUpdate[]): void {
@@ -60,7 +67,7 @@ export class ProjectLinkPersistence {
         return update ? { ...link, category: update.category, order: update.order } : link
       }
     )
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
   }
 
   getProjectLinkFolders(repoId: string): string[] {
@@ -74,7 +81,7 @@ export class ProjectLinkPersistence {
     const existing = runtime.state.projectLinkFoldersByRepo[repoId] ?? []
     if (!existing.includes(path)) {
       runtime.state.projectLinkFoldersByRepo[repoId] = [...existing, path]
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
     }
   }
 
@@ -83,7 +90,7 @@ export class ProjectLinkPersistence {
     runtime.state.projectLinkFoldersByRepo[repoId] = (
       runtime.state.projectLinkFoldersByRepo[repoId] ?? []
     ).filter((entry) => entry !== path)
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
   }
 
   getGlobalProjectLinks(): ProjectLink[] {
@@ -96,7 +103,7 @@ export class ProjectLinkPersistence {
     const index = existing.findIndex((entry) => entry.id === link.id)
     runtime.state.globalProjectLinks =
       index === -1 ? [...existing, link] : existing.map((entry, i) => (i === index ? link : entry))
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
     return link
   }
 
@@ -105,7 +112,7 @@ export class ProjectLinkPersistence {
     runtime.state.globalProjectLinks = (runtime.state.globalProjectLinks ?? []).filter(
       (entry) => entry.id !== linkId
     )
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
   }
 
   reorderGlobalProjectLinks(updates: ProjectLinkUpdate[]): void {
@@ -115,7 +122,7 @@ export class ProjectLinkPersistence {
       const update = byId.get(link.id)
       return update ? { ...link, category: update.category, order: update.order } : link
     })
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
   }
 
   getGlobalProjectLinkFolders(): string[] {
@@ -129,7 +136,7 @@ export class ProjectLinkPersistence {
     const existing = runtime.state.globalProjectLinkFolders ?? []
     if (!existing.includes(path)) {
       runtime.state.globalProjectLinkFolders = [...existing, path]
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
     }
   }
 
@@ -138,6 +145,6 @@ export class ProjectLinkPersistence {
     runtime.state.globalProjectLinkFolders = (runtime.state.globalProjectLinkFolders ?? []).filter(
       (entry) => entry !== path
     )
-    scheduleSave(scheduling)
+    scheduleSave(scheduling, PROJECT_LINK_DOMAINS)
   }
 }

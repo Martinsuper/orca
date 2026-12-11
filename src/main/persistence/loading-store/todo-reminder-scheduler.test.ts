@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Todo } from '../../../shared/types'
-import type { NotificationDispatchRequest } from '../../../shared/notification-settings-types'
+import type { NotificationDispatchRequest } from '../../../shared/notifications/notification-settings-types'
 import { TodoReminderScheduler, type TodoReminderStore } from './todo-reminder-scheduler'
 
 vi.mock('electron', () => ({

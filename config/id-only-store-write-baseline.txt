@@ -15,3 +15,4 @@ lookup:src/main/persistence/loading-store/terminal-binding-recovery.ts#getConnec
 lookup:src/main/persistence/scheduling-automations/automation-definition-operations.ts#createAutomation
 lookup:src/main/persistence/scheduling-automations/automation-definition-operations.ts#updateAutomation
 lookup:src/main/persistence/tracking-repos/project-host-operations.ts#getRepo
+lookup:src/main/persistence/loading-store/terminal-bindings/terminal-binding-recovery.ts#getConnectionIdForWorktree

@@ -1,8 +1,10 @@
 import type { Todo, TodoList } from '../../../shared/types'
-import type { PersistedState } from '../../../shared/persisted-state-types'
-import type { WriteSchedulingOperations } from './write-scheduling'
-import { scheduleSave } from './write-scheduling'
+import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
+import type { WriteSchedulingOperations } from './profile-writing/write-scheduling'
+import { scheduleSave } from './profile-writing/write-scheduling'
 import { DEFAULT_TODO_LIST_ID, makeDefaultTodoList } from './todo-normalization'
+
+const TODO_DOMAINS = ['todosByRepo', 'todoListsByRepo', 'globalTodos', 'globalTodoLists'] as const
 
 const todoPersistenceContext = Symbol('TodoPersistence')
 type TodoState = Pick<
@@ -70,7 +72,7 @@ export class TodoPersistence {
     runtime.state.todosByRepo[todo.repoId] =
       index === -1 ? [...existing, todo] : existing.map((entry, i) => (i === index ? todo : entry))
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
     return todo
   }
@@ -81,7 +83,7 @@ export class TodoPersistence {
       (entry) => entry.id !== todoId
     )
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
   }
 
@@ -106,7 +108,7 @@ export class TodoPersistence {
     })
     if (updated) {
       if (scheduling) {
-        scheduleSave(scheduling)
+        scheduleSave(scheduling, TODO_DOMAINS)
       }
     }
     return updated
@@ -125,7 +127,7 @@ export class TodoPersistence {
     runtime.state.globalTodos =
       index === -1 ? [...existing, todo] : existing.map((entry, i) => (i === index ? todo : entry))
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
     return todo
   }
@@ -136,7 +138,7 @@ export class TodoPersistence {
       (entry) => entry.id !== todoId
     )
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
   }
 
@@ -161,7 +163,7 @@ export class TodoPersistence {
     })
     if (updated) {
       if (scheduling) {
-        scheduleSave(scheduling)
+        scheduleSave(scheduling, TODO_DOMAINS)
       }
     }
     return updated
@@ -187,7 +189,7 @@ export class TodoPersistence {
       state.todoListsByRepo![list.repoId] = updated
     }
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
     return list
   }
@@ -215,7 +217,7 @@ export class TodoPersistence {
       state.todosByRepo[repoId] = remainingTodos
     }
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
   }
 
@@ -234,7 +236,7 @@ export class TodoPersistence {
     state.globalTodoLists =
       index === -1 ? [...existing, list] : existing.map((entry, i) => (i === index ? list : entry))
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
     return list
   }
@@ -251,7 +253,7 @@ export class TodoPersistence {
     )
     state.globalTodos = remainingTodos
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
   }
 
@@ -265,7 +267,7 @@ export class TodoPersistence {
       delete state.todoListsByRepo[repoId]
     }
     if (scheduling) {
-      scheduleSave(scheduling)
+      scheduleSave(scheduling, TODO_DOMAINS)
     }
   }
 }

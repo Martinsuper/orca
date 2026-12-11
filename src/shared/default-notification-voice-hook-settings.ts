@@ -1,8 +1,8 @@
-import type { RepoHookSettings } from './orca-yaml-hook-types'
-import type { VoiceSettings } from './speech-types'
-import { DEFAULT_SETUP_AGENT_STARTUP_POLICY } from './setup-agent-startup-policy'
+import type { RepoHookSettings } from './workspace-setup/orca-yaml-hook-types'
+import type { VoiceSettings } from './speech/speech-types'
+import { DEFAULT_SETUP_AGENT_STARTUP_POLICY } from './agent-launch/startup/setup-agent-startup-policy'
 
-export { getDefaultNotificationSettings } from './notification-settings-defaults'
+export { getDefaultNotificationSettings } from './notifications/notification-settings-defaults'
 
 export function getDefaultVoiceSettings(): VoiceSettings {
   return {

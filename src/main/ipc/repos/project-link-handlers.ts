@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import type { BrowserWindow } from 'electron'
 import { dialog, ipcMain } from 'electron'
-import type { Store } from '../../persistence'
+import type { Store } from '../../persistence/loading-store/store'
 import type { ProjectLink } from '../../../shared/types'
 import {
   PROJECT_LINKS_EXPORT_KIND,

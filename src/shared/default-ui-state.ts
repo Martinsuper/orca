@@ -1,12 +1,15 @@
-import type { PersistedUIState } from './persisted-ui-state-types'
-import { DEFAULT_STATUS_BAR_ITEMS } from './status-bar-defaults'
-import type { AgentActivityDisplayMode } from './ui-chrome-types'
-import { cloneDefaultWorkspaceStatuses } from './workspace-statuses'
-import { DEFAULT_WORKTREE_CARD_PROPERTIES } from './worktree/card-properties'
-import { DEFAULT_AGENTS_GROUP_BY, DEFAULT_AGENTS_READ_FILTER } from './agents-view-thread-filters'
-import { DEFAULT_USAGE_PERCENTAGE_DISPLAY } from './usage-percentage-display'
-import { DEFAULT_STATUS_BAR_USAGE_MODE } from './status-bar-usage-mode'
-import { DEFAULT_BROWSER_PAGE_ZOOM_LEVEL } from './browser-page-zoom'
+import type { PersistedUIState } from './orca-profiles/persisted-ui-state-types'
+import { DEFAULT_STATUS_BAR_ITEMS } from './status-bar/status-bar-defaults'
+import type { AgentActivityDisplayMode } from './ui-chrome/ui-chrome-types'
+import { cloneDefaultWorkspaceStatuses } from './workspace/status/workspace-statuses'
+import { DEFAULT_WORKTREE_CARD_PROPERTIES } from './worktree/row-display/card-properties'
+import {
+  DEFAULT_AGENTS_GROUP_BY,
+  DEFAULT_AGENTS_READ_FILTER
+} from './agent-status/presentation/agents-view-thread-filters'
+import { DEFAULT_USAGE_PERCENTAGE_DISPLAY } from './agent-usage/display/usage-percentage-display'
+import { DEFAULT_STATUS_BAR_USAGE_MODE } from './status-bar/status-bar-usage-mode'
+import { DEFAULT_BROWSER_PAGE_ZOOM_LEVEL } from './browser/site-settings/browser-page-zoom'
 
 export const DEFAULT_APP_FONT_FAMILY = 'Geist'
 export const DEFAULT_SHOW_SLEEPING_WORKSPACES = true

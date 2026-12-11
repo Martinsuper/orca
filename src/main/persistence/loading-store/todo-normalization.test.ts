@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { PersistedState } from '../../../shared/persisted-state-types'
+import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
 import type { Todo, TodoList } from '../../../shared/types'
 import { normalizeTodoState, DEFAULT_TODO_LIST_ID, makeDefaultTodoList } from './todo-normalization'
 

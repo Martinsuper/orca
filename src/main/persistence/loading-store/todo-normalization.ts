@@ -1,5 +1,5 @@
 import type { Todo, TodoList } from '../../../shared/types'
-import type { PersistedState } from '../../../shared/persisted-state-types'
+import type { PersistedState } from '../../../shared/orca-profiles/persisted-state-types'
 
 const DEFAULT_LIST_TITLE = 'Tasks'
 

@@ -1,6 +1,6 @@
 import { powerMonitor } from 'electron'
 import type { Todo } from '../../../shared/types'
-import type { NotificationDispatchRequest } from '../../../shared/notification-settings-types'
+import type { NotificationDispatchRequest } from '../../../shared/notifications/notification-settings-types'
 const SCHEDULER_LOG_PREFIX = '[todo-reminder-scheduler]'
 const MAX_TIMER_DELAY_MS = 2 ** 31 - 1
 const MIN_DELAY_MS = 1000

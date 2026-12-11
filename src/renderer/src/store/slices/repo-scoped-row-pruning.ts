@@ -1,6 +1,6 @@
 import type { AppState } from '../types'
 import { omitProjectLinksForRepos } from './project-links'
-import { omitSparsePresetsForRepos } from './sparse-presets'
+import { omitSparsePresetsForRepos } from './worktrees/create/sparse-presets'
 import { omitTodosForRepos } from './todos-repo-pruning'
 
 /**
