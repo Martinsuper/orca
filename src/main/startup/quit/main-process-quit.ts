@@ -105,8 +105,6 @@ function installWillQuitHandler(): void {
     state.unsubscribeAgentAwakeStatusChanges = null
     stopQuitService('keep-awake', () => state.agentAwakeService?.dispose())
     state.agentAwakeService = null
-    state.todoReminderScheduler?.dispose()
-    state.todoReminderScheduler = null
     // Not awaited: signals catalog git to stop without delaying quit; the startup sweep catches leftovers.
     void import('../../plugins/installation/plugin-git-repository')
       .then(({ abortPluginGitForShutdown }) => abortPluginGitForShutdown())

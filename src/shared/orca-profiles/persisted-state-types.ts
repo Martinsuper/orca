@@ -5,7 +5,6 @@ import type {
   SshRemotePtyLease,
   SshTarget
 } from '../remote-runtime/ssh/ssh-types'
-import type { ProjectLink, Todo, TodoList } from '../types'
 import type { Automation } from '../automations/automation-definition'
 import type { AutomationRun } from '../automations/history/automation-run'
 import type { Bot } from '../bot-types'
@@ -75,28 +74,6 @@ export type PersistedState = {
   folderWorkspaceDiffComments?: Record<string, DiffComment[]>
   /** Sparse-checkout presets keyed by repoId. */
   sparsePresetsByRepo: Record<string, SparsePreset[]>
-  /** Quick-access project links keyed by repoId. Empty record on first launch;
-   *  managed from the right-sidebar links menu. */
-  projectLinksByRepo: Record<string, ProjectLink[]>
-  /** Declared (possibly empty) project-link folder paths keyed by repoId, so a
-   *  category with no links yet still shows in the tree. Paths are "/"-joined. */
-  projectLinkFoldersByRepo: Record<string, string[]>
-  /** Cross-repo "global" project links, shown in every repo's Links panel.
-   *  Each entry's repoId is stored as '' (renderer ignores it). Missing on
-   *  older saves — treat as empty. */
-  globalProjectLinks?: ProjectLink[]
-  /** Declared global folder paths so empty categories still show. */
-  globalProjectLinkFolders?: string[]
-  /** Per-repo todos keyed by repoId. Empty record on first launch. */
-  todosByRepo: Record<string, Todo[]>
-  /** Cross-repo "global" todos. repoId stored as ''. Missing on older saves — treat as empty. */
-  globalTodos?: Todo[]
-  /** Per-repo todo lists keyed by repoId. Each scope auto-creates a default list on first read. */
-  todoListsByRepo?: Record<string, TodoList[]>
-  /** Cross-repo "global" todo lists. repoId stored as ''. */
-  globalTodoLists?: TodoList[]
-  /** Remembered scope selection in the Todos panel: 'project' or 'global'. */
-  todoScope?: 'project' | 'global'
   /** Never reuse issued workspace names: cwd-keyed agent state could leak from prior occupants. Keep compact watermark tiers
    * for each repo; deletion does not free names. Union repos sharing a cwd namespace and retain remote namespace tombstones. */
   retiredWorktreeNamesByRepo?: Record<string, RetiredNameRegistry>

@@ -12,7 +12,6 @@ import type { ensureActiveOrcaProfile } from '../orca-profiles/profile-index-sto
 import type { createWindowsShellPathHydration } from './shell-environment/windows-shell-path-hydration'
 import type { ServeOptions } from './serve-launch/serve-options'
 import type { HangDetectionMarker } from '../hang-watchdog/hang-detection-marker'
-import type { TodoReminderScheduler } from '../persistence/loading-store/todo-reminder-scheduler'
 import { DeepLinkState } from './deep-link-state'
 import { DesktopCore } from '../core-desktop/desktop-core'
 import { PluginInstallLinkState } from './open-routing/skill-share-deep-link-state'
@@ -118,8 +117,7 @@ export const mainProcessState = {
   serveOptions: null as ServeOptions | null,
   desktopWindow: null as BrowserWindow | null,
   agentBrowserBridge: null as AgentBrowserBridge | null,
-  tray: null as Tray | null,
-  todoReminderScheduler: null as TodoReminderScheduler | null
+  tray: null as Tray | null
 }
 
 export function gpuFallbackEnvironment(): GpuFallbackEnvironment {

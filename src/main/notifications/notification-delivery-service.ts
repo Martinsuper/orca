@@ -100,11 +100,7 @@ export function createNotificationDeliveryService(
         return { delivered: false, reason: 'already-read' }
       }
       // Desktop gates must not suppress tray attention.
-      if (
-        request.source === 'agent-task-complete' ||
-        request.source === 'terminal-bell' ||
-        request.source === 'todo-reminder'
-      ) {
+      if (request.source === 'agent-task-complete' || request.source === 'terminal-bell') {
         if (!deps.isWindowVisible(deps.findActiveWindow())) {
           deps.setTrayAttention(true)
         }
@@ -141,8 +137,7 @@ export function createNotificationDeliveryService(
       if (
         !request.mobileDeliveredByHost &&
         deps.dispatchMobileNotification &&
-        request.source !== 'test' &&
-        request.source !== 'todo-reminder'
+        request.source !== 'test'
       ) {
         if (
           reserveNotificationCooldown(
@@ -212,8 +207,8 @@ export function createNotificationDeliveryService(
         return { delivered: false, reason: 'suppressed-focus' }
       }
 
-      // Why: Settings tests and repeated todo reminders bypass burst dedupe.
-      if (request.source !== 'test' && request.source !== 'todo-reminder') {
+      // Explicit Settings tests bypass burst deduplication.
+      if (request.source !== 'test') {
         // Collapse unkeyed worktree events across sources; attention keys isolate their own repeats.
         if (
           !reserveNotificationCooldown(

@@ -15,14 +15,12 @@ function readHostNotificationSettings(
     typeof value.enabled === 'boolean' &&
     typeof value.agentTaskComplete === 'boolean' &&
     typeof value.agentNeedsInput === 'boolean' &&
-    typeof value.terminalBell === 'boolean' &&
-    typeof value.todoReminder === 'boolean'
+    typeof value.terminalBell === 'boolean'
     ? {
         enabled: value.enabled,
         agentTaskComplete: value.agentTaskComplete,
         agentNeedsInput: value.agentNeedsInput,
-        terminalBell: value.terminalBell,
-        todoReminder: value.todoReminder
+        terminalBell: value.terminalBell
       }
     : undefined
 }

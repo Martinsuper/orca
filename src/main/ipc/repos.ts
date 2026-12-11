@@ -6,9 +6,6 @@ import { registerRepoCatalogHandlers } from './repos/repo-catalog-handlers'
 import { registerProjectWorkspaceHandlers } from './repos/project-workspace-handlers'
 import { registerProjectGroupHandlers } from './repos/project-group-handlers'
 import { registerFolderWorkspaceHandlers } from './repos/folder-workspace-handlers'
-import { registerProjectLinkHandlers } from './repos/project-link-handlers'
-import { registerTodoHandlers } from './repos/todo-handlers'
-import type { TodoReminderScheduler } from '../persistence/loading-store/todo-reminder-scheduler'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 
 const PROJECT_HOST_SETUP_CHANNELS = [
@@ -45,8 +42,7 @@ const BASE_REF_QUERY_CHANNELS = [
 export function registerRepoHandlers(
   mainWindow: BrowserWindow,
   store: Store,
-  runtime: OrcaRuntimeService,
-  reminderScheduler?: TodoReminderScheduler
+  runtime: OrcaRuntimeService
 ): void {
   // macOS window recreation re-registers these handlers.
   ipcMain.removeHandler('repos:list')
@@ -152,6 +148,4 @@ export function registerRepoHandlers(
     const { registerBaseRefQueryHandlers } = await import('./repos/base-ref-query-handlers')
     registerBaseRefQueryHandlers(store, ipc)
   })
-  registerProjectLinkHandlers(mainWindow, store)
-  registerTodoHandlers(mainWindow, store, reminderScheduler)
 }

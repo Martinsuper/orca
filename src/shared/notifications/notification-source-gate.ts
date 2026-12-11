@@ -15,9 +15,6 @@ export function isNotificationSourceEnabled(
   if (source === 'terminal-bell') {
     return settings.terminalBell
   }
-  if (source === 'todo-reminder') {
-    return settings.todoReminder
-  }
   if (source !== 'agent-task-complete') {
     return true
   }

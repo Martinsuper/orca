@@ -26,8 +26,6 @@ import { RemoteLayoutSnapshotPersistence } from '../../remote-layout-snapshot/re
 import { HostRepoCatalogSnapshotPersistence } from '../../host-repo-catalog-snapshot/host-repo-catalog-snapshot-persistence'
 import { PairedPortForwardPersistence } from '../../ports/paired-forwards/paired-port-forward-persistence'
 import { SparsePresetPersistence } from './project-catalog/sparse-preset-persistence'
-import { ProjectLinkPersistence } from './project-link-persistence'
-import { TodoPersistence } from './todo-persistence'
 import { PtyBindingPersistenceOperations } from './terminal-bindings/pty-binding-persistence'
 import { LayoutCommandPersistence } from '../terminal-topology/layout-command-persistence'
 import { SshProfileOperations } from './ssh-state/ssh-profile-operations'
@@ -47,8 +45,6 @@ export type StoreDomainOperations = WriteSchedulingOperations &
   HostRepoCatalogSnapshotPersistence &
   PairedPortForwardPersistence &
   SparsePresetPersistence &
-  ProjectLinkPersistence &
-  TodoPersistence &
   AutomationPersistence &
   MetadataLineageOperations &
   CrossStoreLineagePersistence &
@@ -92,8 +88,6 @@ export type StoreDomains = {
   hostRepoCatalogSnapshots: HostRepoCatalogSnapshotPersistence
   pairedPortForwards: PairedPortForwardPersistence
   sparsePresets: SparsePresetPersistence
-  projectLinks: ProjectLinkPersistence
-  todos: TodoPersistence
   ptyBindings: PtyBindingPersistenceOperations
   layoutCommands: LayoutCommandPersistence
   sshProfiles: SshProfileOperations
@@ -115,8 +109,6 @@ export const STORE_DOMAIN_OPERATION_CLASSES = [
   HostRepoCatalogSnapshotPersistence,
   PairedPortForwardPersistence,
   SparsePresetPersistence,
-  ProjectLinkPersistence,
-  TodoPersistence,
   AutomationPersistence,
   MetadataLineageOperations,
   CrossStoreLineagePersistence,
@@ -170,8 +162,6 @@ export function createStoreDomains(runtime: StoreRuntimeState): StoreDomains {
   const mobileTabSelections = new MobileTabSelectionPersistence(runtime, scheduling)
   const remoteLayoutSnapshots = new RemoteLayoutSnapshotPersistence(runtime, scheduling)
   const sparsePresets = new SparsePresetPersistence(runtime, scheduling)
-  const projectLinks = new ProjectLinkPersistence(runtime, scheduling)
-  const todos = new TodoPersistence(runtime, scheduling)
   const ptyBindings = new PtyBindingPersistenceOperations(runtime, sessions)
   const sshProfiles = new SshProfileOperations(runtime, scheduling, repos, () =>
     serialization.sessionSaveBaseline.clear()
@@ -209,8 +199,6 @@ export function createStoreDomains(runtime: StoreRuntimeState): StoreDomains {
     hostRepoCatalogSnapshots: new HostRepoCatalogSnapshotPersistence(runtime, scheduling),
     pairedPortForwards: new PairedPortForwardPersistence(runtime, scheduling),
     sparsePresets,
-    projectLinks,
-    todos,
     ptyBindings,
     layoutCommands: new LayoutCommandPersistence(
       runtime,

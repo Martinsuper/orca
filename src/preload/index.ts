@@ -8,8 +8,6 @@ import { exposeLayoutOwner } from './renderer/layout-owner-bridge'
 import { appApi } from './api/app-bridge'
 import { orcaProfilesApi } from './api/profiles/orca-profiles-bridge'
 import { platformApi } from './api/platform-bridge'
-import { projectLinksApi, projectLinkFoldersApi } from './api/project-links-bridge'
-import { todosApi } from './api/todo-bridge'
 import { plantumlApi } from './api/plantuml-bridge'
 import { wslApi } from './api/wsl/wsl-bridge'
 import { wslMoveApi } from './api/wsl/wsl-move-bridge'
@@ -136,9 +134,6 @@ const api = {
   repos: reposApi,
   projects: projectsApi,
   projectGroups: projectGroupsApi,
-  projectLinks: projectLinksApi,
-  projectLinkFolders: projectLinkFoldersApi,
-  todos: todosApi,
   folderWorkspaces: folderWorkspacesApi,
   sparsePresets: sparsePresetsApi,
   worktrees: worktreesApi,

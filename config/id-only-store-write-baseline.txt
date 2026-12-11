@@ -3,14 +3,6 @@
 # This is a RATCHET: entries may only be REMOVED. Take RepoHostTarget or HostWorktreeTarget,
 # or match the row by id AND host (getRepoExecutionHostId).
 # Prune after a fix: pnpm check:id-only-store-write-ratchet --prune
-ProjectLinkPersistence.addProjectLinkFolder
-ProjectLinkPersistence.removeProjectLink
-ProjectLinkPersistence.removeProjectLinkFolder
-ProjectLinkPersistence.reorderProjectLinks
-TodoPersistence.removeTodo
-TodoPersistence.removeTodoDataForRepo
-TodoPersistence.removeTodoList
-TodoPersistence.toggleTodo
 lookup:src/main/persistence/loading-store/terminal-binding-recovery.ts#getConnectionIdForWorktree
 lookup:src/main/persistence/scheduling-automations/automation-definition-operations.ts#createAutomation
 lookup:src/main/persistence/scheduling-automations/automation-definition-operations.ts#updateAutomation

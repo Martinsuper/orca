@@ -33,8 +33,6 @@ import { createElectronRuntimeDesktopHostPorts } from '../host/electron-runtime-
 import type { Store } from '../persistence/loading-store/store'
 import type { RuntimeDesktopWindowStatus } from '../../shared/remote-runtime/session-graph/runtime-session-contracts'
 import { windowHearsPty } from '../runtime/client/events/window-relay-guard'
-import { TodoReminderScheduler } from '../persistence/loading-store/todo-reminder-scheduler'
-import { getActiveNotificationDispatcher } from '../ipc/notifications/notifications'
 
 function liveBrowserGuest(browserPageId: string): Electron.WebContents | null {
   const id = browserManager.getGuestWebContentsId(browserPageId)
@@ -210,16 +208,6 @@ export async function initializeReadyRuntimeServices(): Promise<void> {
   if (!store) {
     throw new Error('Store must be initialized before ready services')
   }
-  state.todoReminderScheduler = new TodoReminderScheduler({
-    store,
-    dispatch: (request) => {
-      const dispatcher = getActiveNotificationDispatcher()
-      if (dispatcher) {
-        void dispatcher(request)
-      }
-    }
-  })
-  state.todoReminderScheduler.hydrate()
   const codexRolloutReady = initializeSharedCodexServerRollout(
     app.getVersion(),
     store.getSettings().telemetry?.installId ?? null

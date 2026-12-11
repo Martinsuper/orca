@@ -15,12 +15,12 @@ import {
 } from '../../../shared/connectors/slack-message-markup'
 import { markdownPlainText } from '../../../shared/markdown/markdown-plain-text'
 import { sliceAtCodeUnitLimit } from '../../../shared/text/surrogate-safe-text-slice'
-import { formatNotificationAgentLabel, normalizeNotificationText } from './notification-text'
 
 type NotificationTranslator = (key: string, fallback: string) => string
 
 const englishNotificationCopy: NotificationTranslator = (_key, fallback) => fallback
 
+const NOTIFICATION_AGENT_LABEL_MAX_LENGTH = 40
 const NOTIFICATION_TITLE_CONTEXT_MAX_LENGTH = 80
 const NOTIFICATION_BODY_PREVIEW_MAX_LENGTH = 180
 // Bound Markdown stripping on huge replies while leaving ample headroom before the 180-char cut.
@@ -42,15 +42,6 @@ export function buildNotificationOptions(
         { worktree: args.worktreeLabel ?? translateWorkspace(translate) }
       ),
       body: args.repoLabel ? `${args.repoLabel} · ${attention}` : attention
-    }
-  }
-
-  if (args.source === 'todo-reminder') {
-    return {
-      title: translate('notifications.todoReminder.title', 'Task reminder'),
-      body:
-        args.agentLastAssistantMessage ||
-        translate('notifications.todoReminder.body', 'You have a task due.')
     }
   }
 
@@ -331,4 +322,17 @@ function buildAgentTaskCompleteFallbackBody(
     ? `${args.repoLabel}${args.terminalTitle ? ` · ${args.terminalTitle}` : ''}`
     : (args.terminalTitle ??
         translate('notifications.taskComplete.body', 'A coding agent finished working.'))
+}
+
+function formatNotificationAgentLabel(agentType: string | null | undefined): string {
+  return formatAgentTypeLabel(
+    normalizeNotificationText(agentType, NOTIFICATION_AGENT_LABEL_MAX_LENGTH)
+  )
+}
+
+function normalizeNotificationText(value: string | null | undefined, maxLength: number): string {
+  const normalized = value?.replace(/\s+/g, ' ').trim() ?? ''
+  return normalized.length <= maxLength
+    ? normalized
+    : `${sliceAtCodeUnitLimit(normalized, maxLength - 1)}…`
 }

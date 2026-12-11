@@ -27,7 +27,6 @@ import {
   hasSystemMediaAccess,
   requestSystemMediaAccess
 } from '../browser/site-settings/permissions/browser-media-access'
-import type { TodoReminderScheduler } from '../persistence/loading-store/todo-reminder-scheduler'
 import type { OrcaRuntimeService } from '../runtime/orca-runtime'
 import { hasWorkingUpdateAgents } from '../updater/lifecycle/update-agent-activity'
 import type { RuntimeWorktreeLifecycleEvent } from '../runtime/workspaces/lifecycle/worktree-lifecycle-event'
@@ -79,11 +78,10 @@ export async function attachMainWindowServices(
     updateInstallMode?: UpdateInstallMode
     isServeMode?: boolean
     onWorktreeLifecycle?: (event: RuntimeWorktreeLifecycleEvent) => void
-    reminderScheduler?: TodoReminderScheduler
   }
 ): Promise<void> {
   registerAppReloadHandler(mainWindow, options?.onBeforeRendererReload)
-  registerRepoHandlers(mainWindow, store, runtime, options?.reminderScheduler)
+  registerRepoHandlers(mainWindow, store, runtime)
   // Repo IPC mutations must invalidate paired-client catalogs too (#11994).
   setRepoRemoteClientNotifier(runtime)
   setWorktreeCatalogRemoteClientNotifier(runtime)

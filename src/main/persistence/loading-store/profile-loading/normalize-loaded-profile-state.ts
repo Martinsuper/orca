@@ -47,7 +47,6 @@ import {
 } from './normalize-loaded-state-collections'
 import { normalizeRetiredNameRegistryMap } from '../project-catalog/retired-name-registry-normalization'
 import { hydrateWorktreeMetaAliasProjection } from '../worktree-metadata/worktree-meta-alias-projection'
-import { normalizeTodoState } from '../todo-normalization'
 
 export function normalizeLoadedProfileState(
   parsed: PersistedState,
@@ -75,9 +74,6 @@ export function normalizeLoadedProfileState(
   // records in one write, so a failed save leaves them on the records to move again.
   const sharesMove = moveRecordSharesToStore(savedBots, parsed.botShares)
   if (sharesMove.moved) {
-    markNeedsSave()
-  }
-  if (normalizeTodoState(parsed)) {
     markNeedsSave()
   }
   const botShares = sharesMove.store

@@ -66,15 +66,5 @@ export const WSL_DRIVE_UNC_STATE_DISPOSITIONS = {
   botOrder: 'keep',
   botShares: 'keep',
   botOfferDrafts: 'keep',
-  botsPermissionDefaultMigrated: 'keep',
-  // Fork: per-repo fields re-key like sparse presets; globals name no local project.
-  projectLinksByRepo: 'rewrite',
-  projectLinkFoldersByRepo: 'rewrite',
-  globalProjectLinks: 'keep',
-  globalProjectLinkFolders: 'keep',
-  todosByRepo: 'rewrite',
-  globalTodos: 'keep',
-  todoListsByRepo: 'rewrite',
-  globalTodoLists: 'keep',
-  todoScope: 'keep'
+  botsPermissionDefaultMigrated: 'keep'
 } as const satisfies Record<keyof PersistedState, Disposition>

@@ -112,10 +112,6 @@ export const STATIC_RIGHT_SIDEBAR_TABS = [
 export type StaticRightSidebarTab = (typeof STATIC_RIGHT_SIDEBAR_TABS)[number]
 export type RightSidebarTab =
   | StaticRightSidebarTab
-  // Fork: quick-access project links panel.
-  | 'links'
-  // Fork: todo panel (global + per-project todos).
-  | 'todos'
   // Plugin IDs encode their dynamic panel namespace without opening the static tab union.
   | `plugin:${string}`
 export type ActiveRightSidebarTab = Exclude<RightSidebarTab, 'search'>

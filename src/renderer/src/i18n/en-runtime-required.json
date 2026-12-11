@@ -795,17 +795,6 @@
             "74168d7ada": "idle",
             "d8f40128ee": "{basePrompt} is Orca's default prompt."
           },
-          "TodoNavigation": {
-            "all": "",
-            "completed": "",
-            "important": "",
-            "myDay": "",
-            "planned": ""
-          },
-          "TodosPanel": {
-            "global": "",
-            "thisProject": ""
-          },
           "activity": {
             "bar": {
               "buttons": {
@@ -822,9 +811,6 @@
             "b37ff4a89a": "ports",
             "ef182dcb12": "search",
             "fc3095d2ed": "explorer"
-          },
-          "projectLinks": {
-            "delete": "Delete"
           }
         }
       },

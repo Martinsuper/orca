@@ -2047,27 +2047,7 @@
         "linear": {
           "37d36984d0": "더 새로운 요청이 있어 Linear 연결 요청을 건너뛰었습니다."
         },
-        "project": {
-          "links": {
-            "exportFailed": "Failed to export links",
-            "exportSuccess": "Exported {count} link(s) to {path}",
-            "folderAddFailed": "Failed to add folder",
-            "folderRemoveFailed": "Failed to remove folder",
-            "importFailed": "Failed to import links",
-            "importSuccess": "Imported {imported} link(s), skipped {skipped}",
-            "mustLoadFirst": "Links must load before saving.",
-            "removed": "Link removed",
-            "removeFailed": "Failed to remove link",
-            "reorderFailed": "Failed to reorder links",
-            "saved": "Link saved",
-            "saveFailed": "Failed to save link",
-            "updated": "Link updated",
-            "updateFailed": "Failed to update link"
-          }
-        },
-        "todos": {
-          "todosMustLoadBeforeSaving": "Todos must load before saving."
-        }
+        "project": {}
       },
       "pluginNewFile": {
         "unavailable": "{{value0}}을(를) 더 이상 사용할 수 없습니다. 해당 플러그인을 다시 켜세요.",
@@ -16344,111 +16324,6 @@
           "GitHistoryRow": {
             "2f9c41ab07": "commit {{value0}}의 파일 표시: {{value1}}",
             "4a8d9e0c1f": "commit {{value0}}의 파일 숨기기: {{value1}}"
-          },
-          "projectLinks": {
-            "add": "Add",
-            "addFirst": "Add a link",
-            "addHeader": "Add link",
-            "cancel": "Cancel",
-            "cancelEdit": "Cancel edit",
-            "categoryHint": "Tip: use “/” in a category to create nested submenus, e.g. Production/Database.",
-            "categoryLabel": "Category",
-            "categoryPlaceholderNested": "Production/Database",
-            "confirm": "Confirm",
-            "create": "Create",
-            "delete": "Delete link",
-            "deleteFolder": "Delete folder",
-            "edit": "Edit link",
-            "editingHeader": "Edit link",
-            "emptyManaged": "No links yet. Add your first one below.",
-            "emptyPanelDescription": "Save quick links to this project — test/prod environments, databases, deploy and config pages.",
-            "emptyTitle": "No links yet",
-            "export": "Export links",
-            "folderNameLabel": "Folder name",
-            "folderNamePlaceholder": "Production",
-            "globalGroup": "Global (all projects)",
-            "globalTab": "Global",
-            "import": "Import links",
-            "loadFailedTitle": "Could not load links",
-            "loading": "Loading links…",
-            "localGroup": "This project",
-            "localTab": "This project",
-            "manage": "Manage links",
-            "manageTitle": "Project Links",
-            "nameLabel": "Name",
-            "namePlaceholderShort": "Prod dashboard",
-            "newFolder": "New folder",
-            "newFolderTitle": "New Folder",
-            "newGlobalFolder": "New global folder",
-            "newGlobalFolderTitle": "New global folder",
-            "newGlobalLink": "New global link",
-            "newLink": "New link",
-            "newLinkHere": "New link here",
-            "newSubfolder": "New subfolder",
-            "newSubfolderUnder": "New folder under “{{value0}}”",
-            "open": "Open link",
-            "save": "Save",
-            "sectionLabel": "Links",
-            "tabTitle": "Project Links",
-            "uncategorized": "Uncategorized",
-            "urlLabel": "URL",
-            "urlPlaceholder": "https://example.com"
-          },
-          "TodoEditDialog": {
-            "add": "Add",
-            "addStep": "Add a step…",
-            "addToMyDay": "Add to My Day",
-            "cancel": "Cancel",
-            "dueDate": "Due date",
-            "editTask": "Edit Task",
-            "important": "Important",
-            "list": "List",
-            "markStepDone": "Mark as done",
-            "markStepUndone": "Mark as not done",
-            "newTask": "New Task",
-            "note": "Note",
-            "reminder": "Reminder",
-            "removeStep": "Remove step",
-            "save": "Save",
-            "steps": "Steps",
-            "title": "Title"
-          },
-          "TodoItemRow": {
-            "confirmDelete": "Confirm delete",
-            "delete": "Delete todo",
-            "edit": "Edit todo",
-            "markDone": "Mark as done",
-            "markUndone": "Mark as not done",
-            "myDay": "My Day",
-            "overdue": " (overdue)"
-          },
-          "TodoNavigation": {
-            "all": "",
-            "completed": "",
-            "confirmDelete": "Confirm delete",
-            "defaultList": "Tasks",
-            "deleteList": "Delete list",
-            "important": "",
-            "listName": "List name",
-            "lists": "Lists",
-            "myDay": "",
-            "newList": "New list",
-            "planned": "",
-            "renameList": "Rename list"
-          },
-          "todos": {
-            "tabTitle": "Todo"
-          },
-          "TodosPanel": {
-            "addTodo": "Add a todo",
-            "empty": "No todos yet. Add your first one above.",
-            "global": "",
-            "globalSource": "Global",
-            "loadError": "Could not load todos: {{error}}",
-            "myDayEmpty": "No tasks added to My Day. Add tasks from any list to focus on today.",
-            "noCompleted": "No completed tasks.",
-            "noProject": "No project selected.",
-            "thisProject": ""
           }
         }
       },

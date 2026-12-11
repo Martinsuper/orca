@@ -17,7 +17,6 @@ import { markSystemSessionEnding } from '../crash-reporting/process-exits/expect
 import { agentHookServer } from '../agent-hooks/server/agent-hook-server'
 import { recordDurableCrashBreadcrumb } from '../crash-reporting/breadcrumbs/durable-crash-breadcrumb'
 import { clearTrustedUIRendererWebContentsId, setTrustedUIRendererWebContentsId } from '../ipc/ui'
-import { registerTodoEventRenderer, unregisterTodoEventRenderer } from './todo-event-renderers'
 import { flushUnsavedCloudSessions } from '../orca-profiles/cloud-session/profile-cloud-session-owner'
 import { isSignInRequiredByManagedPolicy } from '../orca-profiles/managed-policy/managed-policy-state'
 import type { NativeSettingsProjection } from '../core-desktop/native-settings-projection'
@@ -185,10 +184,6 @@ export function createMainWindow(
   installWindowsPathRegistryChangeListener(mainWindow)
   // Native paste fallback is privileged; trust only the top-level renderer.
   setTrustedUIRendererWebContentsId(rendererWebContentsId)
-  registerTodoEventRenderer(rendererWebContentsId)
-  mainWindow.webContents.once?.('destroyed', () => {
-    unregisterTodoEventRenderer(rendererWebContentsId)
-  })
 
   // query-session-end can be canceled, so only pause resume retirement briefly here; session-end latches crash suppression and flushes.
   if (process.platform === 'win32') {
@@ -273,7 +268,6 @@ export function createMainWindow(
     browserManager.setDictationShortcutForwardingPredicate(null)
     powerMonitor.removeListener('resume', onSystemResume)
     clearTrustedUIRendererWebContentsId(rendererWebContentsId)
-    unregisterTodoEventRenderer(rendererWebContentsId)
     state.dispose()
   })
 

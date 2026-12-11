@@ -1,10 +1,8 @@
 import {
   Activity,
-  ClipboardList,
   Files,
   GitBranch,
   House,
-  Link2,
   ListChecks,
   MessagesSquare,
   Plug,
@@ -144,18 +142,6 @@ export function getDefaultRightSidebarActivityItems({
       title: t('auto.components.right.sidebar.index.441733b630', 'Ports'),
       shortcut: portsShortcut === 'Unassigned' ? '' : portsShortcut,
       remoteHostOnly: true
-    },
-    {
-      id: 'links',
-      icon: Link2,
-      title: t('auto.components.right.sidebar.projectLinks.tabTitle', 'Project Links'),
-      shortcut: ''
-    },
-    {
-      id: 'todos',
-      icon: ClipboardList,
-      title: t('auto.components.right.sidebar.todos.tabTitle', 'Todo'),
-      shortcut: ''
     }
   ]
 }

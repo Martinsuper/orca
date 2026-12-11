@@ -8,10 +8,10 @@ import { readTrackedSources, runEntryRatchet } from '../../ratchet-baseline/ratc
 // Match parameter names regardless of types; known limit: IDs inside object parameters are not detected.
 
 const BASELINE_PATH = 'config/id-only-store-write-baseline.txt'
-// The todo and project-link rows live in repo-id-keyed maps with no host dimension
-// (`todosByRepo`, `projectLinksByRepo` in src/shared/persisted-state-types.ts), so a repo id
-// addresses one row today. Making those maps host-qualified is a data-model change for the
-// todo and project-link features, not a call-site fix, so their writes are baselined until then.
+// The sparse-preset rows live in a repo-id-keyed map with no host dimension
+// (`sparsePresetsByRepo` in src/shared/orca-profiles/persisted-state-types.ts), so a repo id
+// addresses one row today. Making that map host-qualified is a data-model change, not a
+// call-site fix, so its writes are baselined until then.
 const COMPOSITION = 'src/main/persistence/loading-store/store-domain-composition.ts'
 // The only type names that make an id-named parameter host-carrying.
 const HOST_TARGET_TYPE = /^(?:RepoHostTarget|HostWorktreeTarget)\b/

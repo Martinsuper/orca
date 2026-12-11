@@ -1,7 +1,5 @@
 import type { RepoSlice } from './repos/repo-state'
 import type { SparsePresetsSlice } from './slices/worktrees/create/sparse-presets'
-import type { ProjectLinksSlice } from './slices/project-links'
-import type { TodosSlice } from './slices/todos'
 import type { WorktreeSlice } from './slices/worktrees/worktree-slice-contract'
 import type { TerminalSlice } from './terminals/terminal-state'
 import type { TabsSlice } from './slices/tabs/tabs-slice-contract'
@@ -59,8 +57,6 @@ import type { TeammateViewSlice } from './slices/teammate-view/teammate-view-sli
 
 export type AppState = RepoSlice &
   SparsePresetsSlice &
-  ProjectLinksSlice &
-  TodosSlice &
   WorktreeSlice &
   TerminalSlice &
   TabsSlice &

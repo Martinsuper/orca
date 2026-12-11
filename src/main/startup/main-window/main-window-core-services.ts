@@ -182,8 +182,7 @@ async function installMainWindowCoreServices(
       },
       onBeforeUpdateQuitFailure: 'abort',
       isServeMode: state.isServeMode,
-      onWorktreeLifecycle: emitPluginWorktreeLifecycle,
-      reminderScheduler: state.todoReminderScheduler ?? undefined
+      onWorktreeLifecycle: emitPluginWorktreeLifecycle
     }
   )
   if (window.isDestroyed() || state.mainWindow !== window || state.isQuitting) {

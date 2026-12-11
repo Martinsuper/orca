@@ -23,11 +23,6 @@ import type {
 } from './api/agent-usage/agent-usage-api'
 import type { AiVaultApi } from './api/ai-vault/ai-vault-api'
 import type { AppApi, E2EApi, PlatformApi } from './api/app-api'
-import type {
-  ProjectLinkFoldersApi,
-  ProjectLinksApi,
-  TodosApi
-} from './api/project-links-todos-api'
 import type { AutomationsApi } from './api/automations/automation-api'
 import type { BrowserApi } from './api/browser/browser-api'
 import type { CliApi } from './api/cli-install/cli-install-api'
@@ -117,9 +112,6 @@ export type PreloadApi = {
   repos: RepositoryApi
   projects: ProjectsApi
   projectGroups: ProjectGroupsApi
-  projectLinks: ProjectLinksApi
-  todos: TodosApi
-  projectLinkFolders: ProjectLinkFoldersApi
   folderWorkspaces: FolderWorkspacesApi
   sparsePresets: SparsePresetsApi
   worktrees: WorktreeApi
