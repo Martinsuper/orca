@@ -1,4 +1,4 @@
-/** Fork-only GlobalSettings fields, kept out of global-settings-types.ts so upstream's copy merges cleanly. */
+/** Fork-only GlobalSettings fields, composed in global-settings-base.ts so upstream's types file stays untouched. */
 export type GlobalSettingsForkFields = {
   /** Whether Orca checks for new releases automatically in the background.
    *  When off, background and nudge checks stop; manual "Check for Updates"
