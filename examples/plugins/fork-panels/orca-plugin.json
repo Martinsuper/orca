@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "fork-panels",
+  "name": "Fork Panels: Todos & Project Links",
+  "version": "1.0.0",
+  "description": "Fork-only right-sidebar panels for todos (with reminders) and per-project quick links, kept out of Orca's own code so upstream merges never touch them. Data lives in the plugin's private storage.",
+  "engines": { "orca": ">=1.4.248" },
+  "pluginApi": 1,
+  "main": "worker/main.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "todos",
+        "title": "Todos",
+        "icon": "check",
+        "entry": "src/todos-panel.tsx",
+        "ui": "components"
+      },
+      {
+        "id": "project-links",
+        "title": "Project Links",
+        "icon": "link",
+        "entry": "src/links-panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "settings": [
+      {
+        "key": "remindersEnabled",
+        "title": "Todo reminders",
+        "description": "Show a desktop notification when a todo's reminder time passes.",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "hooks": [{ "event": "editor.save.before" }]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "storage:own" },
+    { "kind": "notifications:show" },
+    { "kind": "settings:own" }
+  ]
+}
