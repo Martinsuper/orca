@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { assertOrcadTemplateBuilt } from './packaged-orcad-template.cjs'
+import { assertOrcadTemplateBuilt } from '../../orcad-distribution/template/packaged-orcad-template.cjs'
 
 export function createLocalBuildVersion(baseVersion, timestamp, commit) {
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(baseVersion)) {
